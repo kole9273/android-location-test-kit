@@ -4,6 +4,10 @@ Run the same 26-second GPX route whenever you need to check how an Android app h
 
 **[Install GPS Emulator on Google Play](https://play.google.com/store/apps/details?id=dev.gpsemulator.app&utm_source=github&utm_medium=referral&utm_campaign=android_location_test_kit&referrer=utm_source%3Dgithub%26utm_medium%3Dreferral%26utm_campaign%3Dandroid_location_test_kit)** on an Android 8.0 or newer test phone. GPS Emulator is free and ad-supported.
 
+Scan with your Android test phone to open Google Play.
+
+<img src="install.png" width="230" height="230" alt="Install GPS Emulator on Google Play">
+
 ## Run the practice route
 
 1. Download the [GPX practice route](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/gps-practice-route.gpx) and the [expected fixes CSV](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/expected-fixes.csv). Save both files to Downloads if the browser opens their text. The route uses fictional coordinates.
