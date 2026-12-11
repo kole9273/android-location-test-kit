@@ -24,6 +24,18 @@ Scan with your Android test phone to open Google Play.
 
 Anchor elapsed time to the first fix you observe. Record the device, Android version, provider, and any missing or late fixes so someone else can repeat the test. Check that your app keeps the position steady through the pause and correctly displays the final position.
 
+## Check a map crossing at 180° longitude
+
+Download the [antimeridian GPX](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/antimeridian.gpx) and replay it **As recorded** in GPS Emulator. This fictional track crosses the 180° meridian twice. Zoom in on the first point and watch your app's map, distance counter and heading.
+
+| Elapsed seconds | Expected behavior |
+| ---: | --- |
+| 0 to 20 | Move east about 44.5 m from longitude 179.9998° to -179.9998°. |
+| 20 to 30 | Hold the same position. The distance counter should stay steady. |
+| 30 to 50 | Return west to the starting point. Total travel is about 89 m. |
+
+The longitude changes sign near seconds 10 and 40. A line through Greenwich or a sudden jump in speed suggests the app is subtracting longitudes without wrapping the difference. A final displacement near zero is correct because the route ends where it started. Stop simulation when finished.
+
 ## Android Studio Emulator
 
 Open the emulator's **Extended controls**, choose **Location**, and use **Load GPX/KML** to import the same file. Leave playback at **Speed 1X**, click **Run**, and compare the reported coordinates. [Android Emulator location controls](https://developer.android.com/studio/run/emulator-extended-controls#location)

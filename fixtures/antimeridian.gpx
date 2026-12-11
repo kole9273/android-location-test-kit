@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="KAP Apps">
+  <trk>
+    <name>Antimeridian crossing and return</name>
+    <trkseg>
+      <trkpt lat="0.000000" lon="179.999800"><time>2024-01-01T00:00:00Z</time></trkpt>
+      <trkpt lat="0.000000" lon="-179.999800"><time>2024-01-01T00:00:20Z</time></trkpt>
+      <trkpt lat="0.000000" lon="-179.999800"><time>2024-01-01T00:00:30Z</time></trkpt>
+      <trkpt lat="0.000000" lon="179.999800"><time>2024-01-01T00:00:50Z</time></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
