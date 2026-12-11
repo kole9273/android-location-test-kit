@@ -1,5 +1,7 @@
 # Android location test kit
 
+[Guía en español](README.es.md)
+
 Run the same 26-second GPX route whenever you need to check how an Android app handles movement, a stationary pause, and the last fix of a route.
 
 **[Install GPS Emulator on Google Play](https://play.google.com/store/apps/details?id=dev.gpsemulator.app&utm_source=github&utm_medium=referral&utm_campaign=android_location_test_kit&referrer=utm_source%3Dgithub%26utm_medium%3Dreferral%26utm_campaign%3Dandroid_location_test_kit)** on an Android 8.0 or newer test phone. GPS Emulator is free and ad-supported.

@@ -1,0 +1,43 @@
+# Pruebas de ubicación en Android con GPS Emulator
+
+[English guide](README.md)
+
+Prueba cómo responde tu app cuando el teléfono se detiene, cambia de rumbo o cruza el meridiano de 180°. Las dos rutas usan coordenadas ficticias.
+
+**[Instala GPS Emulator desde Google Play](https://play.google.com/store/apps/details?id=dev.gpsemulator.app&hl=es-419&utm_source=github&utm_medium=referral&utm_campaign=android_location_test_kit_es&referrer=utm_source%3Dgithub%26utm_medium%3Dreferral%26utm_campaign%3Dandroid_location_test_kit_es)** en un teléfono de prueba con Android 8.0 o posterior. La app es gratuita e incluye anuncios.
+
+Si lees esta guía en una computadora, escanea el código con el teléfono de prueba.
+
+<img src="install.png" width="230" height="230" alt="Abrir GPS Emulator en Google Play">
+
+## Prepara el teléfono
+
+1. En las opciones para desarrolladores de Android, selecciona GPS Emulator como app de ubicación simulada. Si no encuentras la opción, consulta la [guía de configuración en español](https://kapapps-gps-emulator.web.app/es/).
+2. Descarga una de las rutas en el teléfono. Si el navegador muestra el texto del archivo, guarda el enlace en Descargas con la extensión GPX.
+3. Abre la app que quieres probar y empieza a registrar las posiciones. En el menú del mapa de GPS Emulator, elige **Reproducir ruta GPX** (*Play GPX route*) y abre el archivo.
+4. Selecciona **Usar los horarios del archivo**, elige **Como se grabó** (*As recorded*) y pulsa **Iniciar ruta** (*Start route*). Cuenta los segundos a partir de la primera posición que recibas. Al terminar, pulsa la **X** para detener la simulación.
+
+## Ruta de 26 segundos con una pausa
+
+[Descargar GPX](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/gps-practice-route.gpx) · [Descargar posiciones esperadas en CSV](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/expected-fixes.csv)
+
+| Segundo | Latitud | Longitud | Qué comprobar |
+| ---: | ---: | ---: | --- |
+| 0 | 0.120000 | 0.340000 | Inicio |
+| 8 | 0.120000 | 0.340100 | Empieza la pausa |
+| 18 | 0.120000 | 0.340100 | Termina la pausa |
+| 26 | 0.120000 | 0.340200 | Posición final |
+
+Comprueba que el marcador se quede quieto durante diez segundos y que tu app muestre la posición final.
+
+## Ruta de 50 segundos que cruza el meridiano de 180°
+
+[Descargar GPX de ida y vuelta](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/antimeridian.gpx)
+
+| Segundos | Movimiento esperado |
+| ---: | --- |
+| 0 a 20 | Avanza unos 44,5 m hacia el este, de 179,9998° a -179,9998° de longitud. |
+| 20 a 30 | La posición se mantiene fija. |
+| 30 a 50 | Regresa hacia el oeste hasta el punto de partida. |
+
+La longitud cambia de signo cerca de los segundos 10 y 40. Si el mapa dibuja una línea que atraviesa Greenwich, revisa cómo calculas la diferencia entre longitudes al cruzar los 180°. La distancia recorrida es de unos 89 m y el desplazamiento final es cero.
