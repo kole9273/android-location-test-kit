@@ -1,0 +1,5 @@
+point,elapsed_seconds,latitude,longitude,expected_change
+1,0,0.120000,0.340000,Start
+2,8,0.120000,0.340100,Reach the pause
+3,18,0.120000,0.340100,End the 10 second pause
+4,26,0.120000,0.340200,Reach the endpoint

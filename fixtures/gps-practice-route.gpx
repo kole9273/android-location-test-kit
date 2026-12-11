@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="KAP Apps">
+  <trk>
+    <name>GPS Emulator practice route</name>
+    <desc>Fictional coordinates and timing for Android tests.</desc>
+    <trkseg>
+      <trkpt lat="0.12" lon="0.34"><time>2024-01-01T00:00:00Z</time></trkpt>
+      <trkpt lat="0.12" lon="0.34010"><time>2024-01-01T00:00:08Z</time></trkpt>
+      <trkpt lat="0.12" lon="0.34010"><time>2024-01-01T00:00:18Z</time></trkpt>
+      <trkpt lat="0.12" lon="0.34020"><time>2024-01-01T00:00:26Z</time></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

@@ -1,0 +1,29 @@
+# Android location test kit
+
+Run the same 26-second GPX route whenever you need to check how an Android app handles movement, a stationary pause, and the last fix of a route.
+
+**[Install GPS Emulator on Google Play](https://play.google.com/store/apps/details?id=dev.gpsemulator.app&utm_source=github&utm_medium=referral&utm_campaign=android_location_test_kit&referrer=utm_source%3Dgithub%26utm_medium%3Dreferral%26utm_campaign%3Dandroid_location_test_kit)** on an Android 8.0 or newer test phone. GPS Emulator is free and ad-supported.
+
+## Run the practice route
+
+1. Download the [GPX practice route](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/gps-practice-route.gpx) and the [expected fixes CSV](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/expected-fixes.csv). Save both files to Downloads if the browser opens their text. The route uses fictional coordinates.
+2. On your test phone, enable **Developer options** and choose **GPS Emulator** under **Select mock location app**. Open your app under test and get its location log ready. [Android developer options](https://developer.android.com/studio/debug/dev-options)
+3. Open GPS Emulator, choose **Play GPX route** from the map menu, and select the downloaded file. The preview shows four points and **Use the times in the file (26 s)**. Choose **As recorded**, then **Start route**.
+4. Compare your app's reported coordinates with the CSV. The first change ends around 8 seconds. The coordinates stay at the same point through second 18, then move again and reach the endpoint at second 26. Tap the **X** stop control in GPS Emulator when you finish.
+
+| Elapsed seconds | Latitude | Longitude | Expected position |
+| ---: | ---: | ---: | --- |
+| 0 | 0.120000 | 0.340000 | Start |
+| 8 | 0.120000 | 0.340100 | Start of the pause |
+| 18 | 0.120000 | 0.340100 | End of the pause |
+| 26 | 0.120000 | 0.340200 | Endpoint |
+
+Anchor elapsed time to the first fix you observe. Record the device, Android version, provider, and any missing or late fixes so someone else can repeat the test. Check that your app keeps the position steady through the pause and correctly displays the final position.
+
+## Android Studio Emulator
+
+Open the emulator's **Extended controls**, choose **Location**, and use **Load GPX/KML** to import the same file. Leave playback at **Speed 1X**, click **Run**, and compare the reported coordinates. [Android Emulator location controls](https://developer.android.com/studio/run/emulator-extended-controls#location)
+
+This 22 m practice route checks the location stream. To test geofence transitions, choose a radius suitable for your device and use the [geofence route worksheet](https://kapapps-gps-emulator.web.app/bookmarks/#android-studio-route) to generate a crossing and matching checkpoints. Record boundary events and their timestamps separately from the location stream. [Android geofencing guidance](https://developer.android.com/develop/sensors-and-location/location/geofencing)
+
+The [GPS Emulator guide](https://kapapps-gps-emulator.web.app/) covers first-time setup, the practice download, and the location controls.
