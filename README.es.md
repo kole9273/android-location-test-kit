@@ -47,3 +47,15 @@ Los valores +180° y -180° representan el mismo meridiano. Compara el tiempo tr
 | 30 a 50 | Regresa hacia el oeste hasta el punto de partida. |
 
 La longitud cambia de signo cerca de los segundos 10 y 40. Si el mapa dibuja una línea que atraviesa Greenwich, revisa cómo calculas la diferencia entre longitudes al cruzar los 180°. La distancia recorrida es de unos 89 m y el desplazamiento final es cero.
+
+### Por qué el registro puede mostrar 86,5 m en una ruta de 89 m
+
+[Descarga un registro de la ruta simulada en un emulador con Android 16 (CSV)](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/antimeridian-observed.csv). Una app independiente registró 164 posiciones simuladas de tres proveedores durante una prueba con GPS Emulator 1.0.15. Los tiempos se miden desde la primera posición recibida entre los tres proveedores. El registro incluye unos segundos en el punto final.
+
+| Proveedor | Primera posición | Distancia entre posiciones registradas |
+| --- | ---: | ---: |
+| Red (network) | 0,000 s | 88,956 m |
+| Combinado (fused) | 0,003 s | 88,956 m |
+| GPS | 1,104 s | 86,496 m |
+
+Filtra el CSV por proveedor antes de sumar las distancias. En esta prueba, la primera posición del GPS ya estaba a 2,46 m del inicio. Los tres proveedores registraron dos cruces, la pausa y el mismo punto final. Si la distancia parece corta, comprueba primero dónde comenzó el registro. Los tiempos pueden variar entre pruebas.

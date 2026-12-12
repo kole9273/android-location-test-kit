@@ -44,6 +44,18 @@ Treat +180° and -180° as the same meridian. Compare elapsed time from the star
 
 The longitude changes sign near seconds 10 and 40. A line through Greenwich or a sudden jump in speed suggests the app is subtracting longitudes without wrapping the difference. A final displacement near zero is correct because the route ends where it started. Stop simulation when finished.
 
+### Why a log can show 86.5 m for an 89 m route
+
+[Download a real Android 16 emulator trace of this simulated route (CSV)](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/antimeridian-observed.csv). A separate observer app recorded 164 mock fixes from three providers during one GPS Emulator 1.0.15 run. Times are relative to the earliest fix across all three providers. The log includes a few seconds at the endpoint.
+
+| Provider | First fix | Distance between logged fixes |
+| --- | ---: | ---: |
+| Network | 0.000 s | 88.956 m |
+| Fused | 0.003 s | 88.956 m |
+| GPS | 1.104 s | 86.496 m |
+
+Filter the CSV to one provider before summing distances. In this run the first GPS fix was already 2.46 m along the route. All three streams crossed the meridian twice, held still during the pause and ended at the same point. Check where your first fix landed before treating a shorter distance as a bug. Callback timing varies between runs.
+
 ## Android Studio Emulator
 
 Open the emulator's **Extended controls**, choose **Location**, and use **Load GPX/KML** to import the same file. Leave playback at **Speed 1X**, click **Run**, and compare the reported coordinates. [Android Emulator location controls](https://developer.android.com/studio/run/emulator-extended-controls#location)
