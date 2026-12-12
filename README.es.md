@@ -6,6 +6,8 @@ Prueba cómo responde tu app cuando el teléfono se detiene, cambia de rumbo o c
 
 **[Instala GPS Emulator desde Google Play](https://play.google.com/store/apps/details?id=dev.gpsemulator.app&hl=es-419&utm_source=github&utm_medium=referral&utm_campaign=android_location_test_kit_es&referrer=utm_source%3Dgithub%26utm_medium%3Dreferral%26utm_campaign%3Dandroid_location_test_kit_es)** en un teléfono de prueba con Android 8.0 o posterior. La app es gratuita e incluye anuncios.
 
+[Descargar el kit completo (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.0.0/android-location-test-kit-1.0.0.zip) · Descomprime el archivo y abre una ruta GPX en GPS Emulator. Los CSV contienen las posiciones de referencia.
+
 Si lees esta guía en una computadora, escanea el código con el teléfono de prueba.
 
 <img src="install-es.png" width="230" height="230" alt="Abrir GPS Emulator en Google Play">
@@ -33,6 +35,10 @@ Comprueba que el marcador se quede quieto durante diez segundos y que tu app mue
 ## Ruta de 50 segundos que cruza el meridiano de 180°
 
 [Descargar GPX de ida y vuelta](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/antimeridian.gpx)
+
+[Posiciones de referencia por segundo (CSV)](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/antimeridian-expected.csv)
+
+Los valores +180° y -180° representan el mismo meridiano. Compara el tiempo transcurrido desde el inicio de la ruta. Tu app puede recibir actualizaciones a otros intervalos.
 
 | Segundos | Movimiento esperado |
 | ---: | --- |

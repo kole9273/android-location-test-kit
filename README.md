@@ -6,6 +6,8 @@ Run the same 26-second GPX route whenever you need to check how an Android app h
 
 **[Install GPS Emulator on Google Play](https://play.google.com/store/apps/details?id=dev.gpsemulator.app&utm_source=github&utm_medium=referral&utm_campaign=android_location_test_kit&referrer=utm_source%3Dgithub%26utm_medium%3Dreferral%26utm_campaign%3Dandroid_location_test_kit)** on an Android 8.0 or newer test phone. GPS Emulator is free and ad-supported.
 
+[Download the complete test kit (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.0.0/android-location-test-kit-1.0.0.zip) · Unzip the files and open either GPX route in GPS Emulator. Use the CSV files to check your results.
+
 Scan with your Android test phone to open Google Play.
 
 <img src="install.png" width="230" height="230" alt="Install GPS Emulator on Google Play">
@@ -29,6 +31,10 @@ Anchor elapsed time to the first fix you observe. Record the device, Android ver
 ## Check a map crossing at 180° longitude
 
 Download the [antimeridian GPX](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/antimeridian.gpx) and replay it **As recorded** in GPS Emulator. This fictional track crosses the 180° meridian twice. Zoom in on the first point and watch your app's map, distance counter and heading.
+
+[Expected positions at one-second intervals (CSV)](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/antimeridian-expected.csv)
+
+Treat +180° and -180° as the same meridian. Compare elapsed time from the start of playback. Your app may receive fixes at different intervals.
 
 | Elapsed seconds | Expected behavior |
 | ---: | --- |
