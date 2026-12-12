@@ -8,7 +8,7 @@ Prueba cómo responde tu app cuando el teléfono se detiene, cambia de rumbo o c
 
 Si lees esta guía en una computadora, escanea el código con el teléfono de prueba.
 
-<img src="install.png" width="230" height="230" alt="Abrir GPS Emulator en Google Play">
+<img src="install-es.png" width="230" height="230" alt="Abrir GPS Emulator en Google Play">
 
 ## Prepara el teléfono
 
