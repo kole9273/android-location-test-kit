@@ -73,3 +73,13 @@ Open the emulator's **Extended controls**, choose **Location**, and use **Load G
 This 22 m practice route checks the location stream. To test geofence transitions, choose a radius suitable for your device and use the [geofence route worksheet](https://kapapps-gps-emulator.web.app/bookmarks/#android-studio-route) to generate a crossing and matching checkpoints. Record boundary events and their timestamps separately from the location stream. [Android geofencing guidance](https://developer.android.com/develop/sensors-and-location/location/geofencing)
 
 The [GPS Emulator guide](https://kapapps-gps-emulator.web.app/) covers first-time setup, the practice download, and the location controls.
+
+## Check recorded fixes offline
+
+[Download the current kit with the checker](https://github.com/kole9273/android-location-test-kit/archive/refs/heads/main.zip), unzip it and run this example inside the extracted folder with Python 3.9 or newer. No dependencies or uploads are required.
+
+```sh
+python check_route.py fixtures/antimeridian-expected.csv fixtures/antimeridian-observed.csv --meters 5
+```
+
+The included emulator trace has 149 samples within the route and 15 after it ends. Replace the second CSV with your own trace using elapsed_seconds (or elapsed_s) from playback start, latitude and longitude in decimal degrees. The checker interpolates between expected points on these short routes, taking the short way across 180°. It reports the earliest mismatch and maximum error. Exit codes are 0 for samples within tolerance, 1 for a mismatch and 2 for invalid inputs or no overlap. Missing fixes and geofence callbacks require separate checks.

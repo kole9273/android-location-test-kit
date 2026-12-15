@@ -69,3 +69,13 @@ La longitud cambia de signo cerca de los segundos 10 y 40. Si el mapa dibuja una
 | GPS | 1,104 s | 86,496 m |
 
 Filtra el CSV por proveedor antes de sumar las distancias. En esta prueba, la primera posición del GPS ya estaba a 2,46 m del inicio. Los tres proveedores registraron dos cruces, la pausa y el mismo punto final. Si la distancia parece corta, comprueba primero dónde comenzó el registro. Los tiempos pueden variar entre pruebas.
+
+## Compara posiciones sin conexión
+
+[Descarga el kit actual con el comprobador](https://github.com/kole9273/android-location-test-kit/archive/refs/heads/main.zip), descomprime el archivo y ejecuta este ejemplo en la carpeta extraída con Python 3.9 o posterior. No necesitas instalar paquetes ni subir datos.
+
+```sh
+python check_route.py fixtures/antimeridian-expected.csv fixtures/antimeridian-observed.csv --meters 5
+```
+
+El registro del emulador contiene 149 muestras durante la ruta y 15 después. Sustituye el segundo CSV por tu registro con las columnas elapsed_seconds (o elapsed_s) desde el inicio de la reproducción, latitude y longitude en grados decimales. El programa interpola entre puntos de estas rutas cortas y cruza el meridiano de 180° por el camino más corto. Indica la primera desviación y el error máximo. El código de salida es 0 si las muestras cumplen la tolerancia, 1 si hay desviaciones y 2 si los datos son inválidos o no coinciden en el tiempo. Comprueba por separado las muestras ausentes y los eventos de geocerca.
