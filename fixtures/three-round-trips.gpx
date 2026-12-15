@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="KAP Apps">
+  <trk><name>Three round trips across a 105 m boundary</name><trkseg>
+    <trkpt lat="0.0000" lon="0.3420"><time>2024-01-01T00:00:00Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3400"><time>2024-01-01T00:00:20Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3400"><time>2024-01-01T00:00:30Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3420"><time>2024-01-01T00:00:50Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3420"><time>2024-01-01T00:01:00Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3400"><time>2024-01-01T00:01:20Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3400"><time>2024-01-01T00:01:30Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3420"><time>2024-01-01T00:01:50Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3420"><time>2024-01-01T00:02:00Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3400"><time>2024-01-01T00:02:20Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3400"><time>2024-01-01T00:02:30Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3420"><time>2024-01-01T00:02:50Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3420"><time>2024-01-01T00:03:00Z</time></trkpt>
+  </trkseg></trk>
+</gpx>
