@@ -50,19 +50,37 @@ def compare(expected, observed, tolerance):
     return count, excluded, failures, first, worst
 
 
+def largest_gap(expected, observed):
+    """Include the intervals from launch and to the expected end of playback."""
+    start, end = expected[0][0], expected[-1][0]
+    timestamps = [start, *sorted(t for t, _, _ in observed if start <= t <= end), end]
+    return max(b - a for a, b in zip(timestamps, timestamps[1:]))
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("expected", type=Path)
     cli.add_argument("observed", type=Path)
     cli.add_argument("--meters", type=float, default=5)
+    cli.add_argument("--max-gap", type=float, help="Maximum interval in seconds, including both route ends")
     args = cli.parse_args()
+    if args.max_gap is not None and not (0 < args.max_gap < math.inf):
+        cli.error("Use a positive, finite maximum gap")
     if not math.isfinite(args.meters) or args.meters < 0:
         cli.error("Use a finite nonnegative tolerance")
     try:
-        n, skipped, bad, first, peak = compare(list(samples(args.expected)), samples(args.observed), args.meters)
+        expected = list(samples(args.expected))
+        observed = list(samples(args.observed))
+        n, skipped, bad, first, peak = compare(expected, observed, args.meters)
+        gap = largest_gap(expected, observed)
     except (ValueError, OSError, csv.Error) as exc:
         cli.error(str(exc))
     print(f"{n} samples compared, {skipped} outside route time, {bad} over {args.meters:g} m, maximum {peak:.3f} m")
+    print(f"Longest interval including route ends: {gap:.6f} s")
+    sparse = args.max_gap is not None and gap > args.max_gap
+    if sparse:
+        print(f"Interval exceeds {args.max_gap:g} s")
     if bad:
         print(f"First mismatch at {first:g} s")
+    if bad or sparse:
         raise SystemExit(1)

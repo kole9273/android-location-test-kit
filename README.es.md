@@ -6,7 +6,7 @@ Prueba cómo responde tu app cuando el teléfono se detiene, cambia de rumbo o c
 
 **[Instala GPS Emulator desde Google Play](https://play.google.com/store/apps/details?id=dev.gpsemulator.app&hl=es-419&utm_source=github&utm_medium=referral&utm_campaign=android_location_test_kit_es&referrer=utm_source%3Dgithub%26utm_medium%3Dreferral%26utm_campaign%3Dandroid_location_test_kit_es)** en un teléfono de prueba con Android 8.0 o posterior. La app es gratuita e incluye anuncios.
 
-[Descargar las tres rutas (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.1.0/android-location-test-kit-1.1.0.zip) · Descomprime el archivo y abre una ruta GPX en GPS Emulator. Los CSV contienen las posiciones de referencia.
+[Descargar tres rutas y el comprobador sin conexión (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.2.0/android-location-test-kit-1.2.0.zip) · Descomprime el archivo y abre una ruta GPX en GPS Emulator. Los CSV contienen las posiciones de referencia.
 
 Si lees esta guía en una computadora, escanea el código con el teléfono de prueba.
 
@@ -72,10 +72,12 @@ Filtra el CSV por proveedor antes de sumar las distancias. En esta prueba, la pr
 
 ## Compara posiciones sin conexión
 
-[Descarga el kit actual con el comprobador](https://github.com/kole9273/android-location-test-kit/archive/refs/heads/main.zip), descomprime el archivo y ejecuta este ejemplo en la carpeta extraída con Python 3.9 o posterior. No necesitas instalar paquetes ni subir datos.
+[Descarga el kit actual con el comprobador](https://github.com/kole9273/android-location-test-kit/releases/download/v1.2.0/android-location-test-kit-1.2.0.zip), descomprime el archivo y ejecuta este ejemplo en la carpeta extraída con Python 3.9 o posterior. No necesitas instalar paquetes ni subir datos.
 
 ```sh
 python check_route.py fixtures/antimeridian-expected.csv fixtures/antimeridian-observed.csv --meters 5
 ```
 
 El registro del emulador contiene 149 muestras durante la ruta y 15 después. Sustituye el segundo CSV por tu registro con las columnas elapsed_seconds (o elapsed_s) desde el inicio de la reproducción, latitude y longitude en grados decimales. El programa interpola entre puntos de estas rutas cortas y cruza el meridiano de 180° por el camino más corto. Indica la primera desviación y el error máximo. El código de salida es 0 si las muestras cumplen la tolerancia, 1 si hay desviaciones y 2 si los datos son inválidos o no coinciden en el tiempo. Comprueba por separado las muestras ausentes y los eventos de geocerca.
+
+Añade `--max-gap 2` para fallar si pasan más de dos segundos sin muestras, incluidos los extremos de la ruta. Se combinan todos los proveedores. Para evaluar solo el GPS, filtra primero el CSV por proveedor.

@@ -1,5 +1,5 @@
 import unittest
-from check_route import compare
+from check_route import compare, largest_gap
 
 
 class RouteTest(unittest.TestCase):
@@ -19,3 +19,7 @@ class RouteTest(unittest.TestCase):
             compare(self.route, [(12, 0, 0)], 5)
         with self.assertRaises(ValueError):
             compare(self.route * 2, [(0, 0, 0)], 5)
+
+    def test_gaps_include_both_ends_and_ignore_out_of_range_samples(self):
+        for times, gap in [([8, 9], 8), ([1, 2], 8), ([9, 1, 1, 12], 8), ([5], 5)]:
+            self.assertEqual(largest_gap(self.route, [(t, 0, 0) for t in times]), gap)
