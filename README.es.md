@@ -6,7 +6,7 @@ Prueba cómo responde tu app cuando el teléfono se detiene, cambia de rumbo o c
 
 **[Instala GPS Emulator desde Google Play](https://play.google.com/store/apps/details?id=dev.gpsemulator.app&hl=es-419&utm_source=github&utm_medium=referral&utm_campaign=android_location_test_kit_es&referrer=utm_source%3Dgithub%26utm_medium%3Dreferral%26utm_campaign%3Dandroid_location_test_kit_es)** en un teléfono de prueba con Android 8.0 o posterior. La app es gratuita e incluye anuncios.
 
-[Descargar tres rutas y el comprobador sin conexión (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.2.0/android-location-test-kit-1.2.0.zip) · Descomprime el archivo y abre una ruta GPX en GPS Emulator. Los CSV contienen las posiciones de referencia.
+[Descargar tres rutas y el comprobador sin conexión (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.3.0/android-location-test-kit-1.3.0.zip) · Descomprime el archivo y abre una ruta GPX en GPS Emulator. Los CSV contienen las posiciones de referencia.
 
 Si lees esta guía en una computadora, escanea el código con el teléfono de prueba.
 
@@ -72,7 +72,7 @@ Filtra el CSV por proveedor antes de sumar las distancias. En esta prueba, la pr
 
 ## Compara posiciones sin conexión
 
-[Descarga el kit actual con el comprobador](https://github.com/kole9273/android-location-test-kit/releases/download/v1.2.0/android-location-test-kit-1.2.0.zip), descomprime el archivo y ejecuta este ejemplo en la carpeta extraída con Python 3.9 o posterior. No necesitas instalar paquetes ni subir datos.
+[Descarga el kit actual con el comprobador](https://github.com/kole9273/android-location-test-kit/releases/download/v1.3.0/android-location-test-kit-1.3.0.zip), descomprime el archivo y ejecuta este ejemplo en la carpeta extraída con Python 3.9 o posterior. No necesitas instalar paquetes ni subir datos.
 
 ```sh
 python check_route.py fixtures/antimeridian-expected.csv fixtures/antimeridian-observed.csv --meters 5
@@ -80,4 +80,16 @@ python check_route.py fixtures/antimeridian-expected.csv fixtures/antimeridian-o
 
 El registro del emulador contiene 149 muestras durante la ruta y 15 después. Sustituye el segundo CSV por tu registro con las columnas elapsed_seconds (o elapsed_s) desde el inicio de la reproducción, latitude y longitude en grados decimales. El programa interpola entre puntos de estas rutas cortas y cruza el meridiano de 180° por el camino más corto. Indica la primera desviación y el error máximo. El código de salida es 0 si las muestras cumplen la tolerancia, 1 si hay desviaciones y 2 si los datos son inválidos o no coinciden en el tiempo. Comprueba por separado las muestras ausentes y los eventos de geocerca.
 
-Añade `--max-gap 2` para fallar si pasan más de dos segundos sin muestras, incluidos los extremos de la ruta. Se combinan todos los proveedores. Para evaluar solo el GPS, filtra primero el CSV por proveedor.
+Añade `--max-gap 2` para fallar si pasan más de dos segundos sin muestras, incluidos los extremos de la ruta. Se combinan todos los proveedores.
+
+### ¿Dejó de actualizarse el GPS mientras otros proveedores seguían enviando datos?
+
+Usa el mismo registro. Solo las filas del proveedor GPS cuentan para las pruebas de distancia e intervalo.
+
+```sh
+python check_route.py fixtures/antimeridian-expected.csv fixtures/antimeridian-observed.csv --provider gps --max-gap 2
+```
+
+El ejemplo compara 49 posiciones GPS y excluye 5 posteriores al final de la ruta. El intervalo más largo es de 1,104 segundos. Para reproducir una interrupción, haz una copia del CSV de observaciones y elimina solo las tres filas de gps con tiempos mayores o iguales a 10 y menores que 13 segundos. Ejecuta el comando con esa copia, primero con `--provider gps` y luego sin esa opción. La prueba de GPS detecta una pausa de 4,064 segundos. Las muestras de network y fused mantienen el intervalo combinado por debajo de dos segundos.
+
+Usa la columna provider del CSV de observaciones. La comparación ignora las mayúsculas y los espacios al principio y al final. Omite --provider si tu archivo no tiene esa columna. Si pides un proveedor y falta la columna o no hay coincidencias, el programa termina con el código 2.

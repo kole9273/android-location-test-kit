@@ -6,7 +6,7 @@ Run the same 26-second GPX route whenever you need to check how an Android app h
 
 **[Install GPS Emulator on Google Play](https://play.google.com/store/apps/details?id=dev.gpsemulator.app&utm_source=github&utm_medium=referral&utm_campaign=android_location_test_kit&referrer=utm_source%3Dgithub%26utm_medium%3Dreferral%26utm_campaign%3Dandroid_location_test_kit)** on an Android 8.0 or newer test phone. GPS Emulator is free and ad-supported.
 
-[Download three routes and the offline checker (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.2.0/android-location-test-kit-1.2.0.zip) · Unzip the files and open a GPX route in GPS Emulator. Use the CSV files to check your results.
+[Download three routes and the offline checker (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.3.0/android-location-test-kit-1.3.0.zip) · Unzip the files and open a GPX route in GPS Emulator. Use the CSV files to check your results.
 
 Scan with your Android test phone to open Google Play.
 
@@ -76,7 +76,7 @@ The [GPS Emulator guide](https://kapapps-gps-emulator.web.app/) covers first-tim
 
 ## Check recorded fixes offline
 
-[Download the current kit with the checker](https://github.com/kole9273/android-location-test-kit/releases/download/v1.2.0/android-location-test-kit-1.2.0.zip), unzip it and run this example inside the extracted folder with Python 3.9 or newer. No dependencies or uploads are required.
+[Download the current kit with the checker](https://github.com/kole9273/android-location-test-kit/releases/download/v1.3.0/android-location-test-kit-1.3.0.zip), unzip it and run this example inside the extracted folder with Python 3.9 or newer. No dependencies or uploads are required.
 
 ```sh
 python check_route.py fixtures/antimeridian-expected.csv fixtures/antimeridian-observed.csv --meters 5
@@ -84,4 +84,16 @@ python check_route.py fixtures/antimeridian-expected.csv fixtures/antimeridian-o
 
 The included emulator trace has 149 samples within the route and 15 after it ends. Replace the second CSV with your own trace using elapsed_seconds (or elapsed_s) from playback start, latitude and longitude in decimal degrees. The checker interpolates between expected points on these short routes, taking the short way across 180°. It reports the earliest mismatch and maximum error. Exit codes are 0 for samples within tolerance, 1 for a mismatch and 2 for invalid inputs or no overlap. Missing fixes and geofence callbacks require separate checks.
 
-Add `--max-gap 2` to fail if more than two seconds pass without a sample, including at the start and end of playback. Samples from all providers count together. Filter the CSV first to check GPS alone.
+Add `--max-gap 2` to fail if more than two seconds pass without a sample, including at the start and end of playback. Samples from all providers count together.
+
+### Did GPS stop updating while other providers kept reporting?
+
+Run this on the same recorded trace. Only rows from the GPS provider count toward the distance and interval checks.
+
+```sh
+python check_route.py fixtures/antimeridian-expected.csv fixtures/antimeridian-observed.csv --provider gps --max-gap 2
+```
+
+The example compares 49 GPS fixes and excludes 5 after the route ends. The longest interval is 1.104 seconds. To reproduce a gap, make a copy of the observed CSV and remove only the three gps rows from 10 through 12 seconds (elapsed time at least 10 and below 13). Run the command on that copy with and without `--provider gps`. The GPS-only check fails with a 4.064-second gap. Network and fused samples keep the combined check below two seconds.
+
+Use the provider column in your observed CSV. Matching ignores case and surrounding spaces. Omit --provider for older traces without this column. Exit code 2 also covers a missing provider column or no matching samples.

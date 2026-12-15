@@ -6,10 +6,24 @@ from bisect import bisect_right
 from pathlib import Path
 
 
-def samples(path):
+def samples(path, provider=None):
     with path.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
+        if provider is not None:
+            provider = provider.strip().casefold()
+            if not provider:
+                raise ValueError("Specify a nonempty provider")
+            if (reader.fieldnames or []).count("provider") != 1:
+                raise ValueError(f"{path}: --provider needs one provider column")
+        matched = False
         for row in reader:
+            if provider is not None:
+                name = (row.get("provider") or "").strip().casefold()
+                if not name:
+                    raise ValueError(f"{path} line {reader.line_num}: missing provider")
+                if name != provider:
+                    continue
+            matched = True
             try:
                 t = float(row.get("elapsed_seconds", row.get("elapsed_s")))
                 lat, lon = float(row["latitude"]), float(row["longitude"])
@@ -18,6 +32,8 @@ def samples(path):
             except (TypeError, KeyError, ValueError):
                 raise ValueError(f"{path} line {reader.line_num}: invalid time or coordinates") from None
             yield t, lat, lon
+        if provider is not None and not matched:
+            raise ValueError(f"{path}: no observations for provider {provider!r}")
 
 
 def compare(expected, observed, tolerance):
@@ -63,6 +79,7 @@ if __name__ == "__main__":
     cli.add_argument("observed", type=Path)
     cli.add_argument("--meters", type=float, default=5)
     cli.add_argument("--max-gap", type=float, help="Maximum interval in seconds, including both route ends")
+    cli.add_argument("--provider", help="Only compare matching observed provider values, ignoring case")
     args = cli.parse_args()
     if args.max_gap is not None and not (0 < args.max_gap < math.inf):
         cli.error("Use a positive, finite maximum gap")
@@ -70,7 +87,7 @@ if __name__ == "__main__":
         cli.error("Use a finite nonnegative tolerance")
     try:
         expected = list(samples(args.expected))
-        observed = list(samples(args.observed))
+        observed = list(samples(args.observed, args.provider))
         n, skipped, bad, first, peak = compare(expected, observed, args.meters)
         gap = largest_gap(expected, observed)
     except (ValueError, OSError, csv.Error) as exc:
