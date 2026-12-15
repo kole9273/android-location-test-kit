@@ -6,7 +6,7 @@ Run the same 26-second GPX route whenever you need to check how an Android app h
 
 **[Install GPS Emulator on Google Play](https://play.google.com/store/apps/details?id=dev.gpsemulator.app&utm_source=github&utm_medium=referral&utm_campaign=android_location_test_kit&referrer=utm_source%3Dgithub%26utm_medium%3Dreferral%26utm_campaign%3Dandroid_location_test_kit)** on an Android 8.0 or newer test phone. GPS Emulator is free and ad-supported.
 
-[Download the original two routes (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.0.0/android-location-test-kit-1.0.0.zip) · Unzip the files and open either GPX route in GPS Emulator. Use the CSV files to check your results.
+[Download all three routes (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.1.0/android-location-test-kit-1.1.0.zip) · Unzip the files and open a GPX route in GPS Emulator. Use the CSV files to check your results.
 
 Scan with your Android test phone to open Google Play.
 
@@ -36,7 +36,7 @@ Set a circular fence in your test app at latitude **0.0000**, longitude **0.3400
 
 The route starts 222 m east of the center. Each leg takes 20 seconds, followed by a 10-second stop. With time measured from the start of playback, the first whole-second samples inside are **11, 71 and 131 s**. The first samples back outside are **40, 100 and 160 s**. Stop the simulation at 180 s.
 
-The CSV describes geometry. Record Android callbacks separately. [Background delivery can take minutes](https://developer.android.com/develop/sensors-and-location/location/geofencing), so a brief visit can pass between updates. For longer visits, use the [manual round-trip guide](https://kapapps-gps-emulator.web.app/#geofence) at a slower speed.
+GPS Emulator 1.0.18’s GPX parser and playback engine matched all 181 CSV positions in a local JVM test. The CSV describes geometry. Record Android callbacks separately. [Background delivery can take minutes](https://developer.android.com/develop/sensors-and-location/location/geofencing), so a brief visit can pass between updates. For longer visits, use the [manual round-trip guide](https://kapapps-gps-emulator.web.app/#geofence) at a slower speed.
 
 ## Check a map crossing at 180° longitude
 

@@ -6,7 +6,7 @@ Prueba cómo responde tu app cuando el teléfono se detiene, cambia de rumbo o c
 
 **[Instala GPS Emulator desde Google Play](https://play.google.com/store/apps/details?id=dev.gpsemulator.app&hl=es-419&utm_source=github&utm_medium=referral&utm_campaign=android_location_test_kit_es&referrer=utm_source%3Dgithub%26utm_medium%3Dreferral%26utm_campaign%3Dandroid_location_test_kit_es)** en un teléfono de prueba con Android 8.0 o posterior. La app es gratuita e incluye anuncios.
 
-[Descargar las dos rutas originales (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.0.0/android-location-test-kit-1.0.0.zip) · Descomprime el archivo y abre una ruta GPX en GPS Emulator. Los CSV contienen las posiciones de referencia.
+[Descargar las tres rutas (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.1.0/android-location-test-kit-1.1.0.zip) · Descomprime el archivo y abre una ruta GPX en GPS Emulator. Los CSV contienen las posiciones de referencia.
 
 Si lees esta guía en una computadora, escanea el código con el teléfono de prueba.
 
@@ -40,7 +40,7 @@ En la app que quieres probar, crea una geocerca circular con centro en la latitu
 
 La ruta empieza 222 m al este del centro. Cada tramo dura 20 segundos y termina con una pausa de 10 segundos. Desde el inicio de la reproducción, las primeras muestras dentro del círculo corresponden a los segundos **11, 71 y 131**. Las primeras muestras de vuelta al exterior corresponden a los segundos **40, 100 y 160**. Detén la simulación a los 180 segundos.
 
-El CSV describe el recorrido. Registra los avisos de Android por separado. [En segundo plano pueden tardar varios minutos](https://developer.android.com/develop/sensors-and-location/location/geofencing?hl=es-419), así que una visita breve puede pasar entre dos actualizaciones. Para pasar más tiempo dentro del círculo, sigue la [guía de ida y vuelta](https://kapapps-gps-emulator.web.app/es/#geofence) a menor velocidad.
+En una prueba local de JVM, GPS Emulator 1.0.18 leyó el GPX y reprodujo las 181 posiciones previstas en el CSV. El CSV describe el recorrido. Registra los avisos de Android por separado. [En segundo plano pueden tardar varios minutos](https://developer.android.com/develop/sensors-and-location/location/geofencing?hl=es-419), así que una visita breve puede pasar entre dos actualizaciones. Para pasar más tiempo dentro del círculo, sigue la [guía de ida y vuelta](https://kapapps-gps-emulator.web.app/es/#geofence) a menor velocidad.
 
 ## Ruta de 50 segundos que cruza el meridiano de 180°
 
