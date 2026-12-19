@@ -8,6 +8,8 @@ Run the same 26-second GPX route whenever you need to check how an Android app h
 
 [Download four routes and the offline checker (ZIP)](https://github.com/kole9273/android-location-test-kit/releases/download/v1.4.0/android-location-test-kit-1.4.0.zip) · Unzip the files and open a GPX route in GPS Emulator. Use the CSV files to check your results.
 
+Choose a route: [26-second practice run](#run-the-practice-route) · [Three geofence crossings](#test-three-geofence-entries-and-exits) · [Three-minute geofence stop](#test-a-geofence-visit-with-a-three-minute-stop) · [Crossing 180° longitude](#check-a-map-crossing-at-180-longitude)
+
 Scan with your Android test phone to open Google Play.
 
 <img src="install.png" width="230" height="230" alt="Install GPS Emulator on Google Play">
