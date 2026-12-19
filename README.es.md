@@ -1,6 +1,6 @@
 # Pruebas de ubicación en Android con GPS Emulator
 
-[English guide](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md)
+[English guide](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
 Prueba cómo responde tu app cuando el teléfono se detiene, cambia de rumbo o cruza el meridiano de 180°. Las rutas usan coordenadas ficticias.
 

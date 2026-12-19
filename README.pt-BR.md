@@ -1,6 +1,6 @@
 # Kit de teste de localização para Android
 
-[English](README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [日本語](README.ja.md)
+[English](README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Bahasa Indonesia](README.id.md)
 
 Reproduza uma rota GPX de 26 segundos para verificar como um app Android reage a um deslocamento, a uma parada e ao último ponto do trajeto.
 

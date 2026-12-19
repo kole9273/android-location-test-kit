@@ -1,6 +1,6 @@
 # Testkit für Android-Standortdaten
 
-[English](README.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Português (Brasil)](README.pt-BR.md)
+[English](README.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
 Mit einer 26 Sekunden langen GPX-Route prüfst du, wie eine Android-App auf Bewegung, einen Halt und den letzten Standort einer Route reagiert.
 
