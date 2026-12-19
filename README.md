@@ -54,6 +54,8 @@ The first whole-second sample inside is **21 s**. The first sample back outside 
 
 ![Expected geofence distance falls below 105 m at 21 seconds, remains at the center from 30 to 210 seconds, and rises above 105 m at 220 seconds.](geofence-dwell-chart.png)
 
+Use the [geofence test log](geofence-test-log.md) to record observed fixes and callback delivery separately.
+
 ## Check a map crossing at 180° longitude
 
 Download the [antimeridian GPX](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/antimeridian.gpx) and replay it **As recorded** in GPS Emulator. This fictional track crosses the 180° meridian twice. Zoom in on the first point and watch your app's map, distance counter and heading.
