@@ -1,6 +1,6 @@
 # Android の位置情報テストキット
 
-[English](README.md) · [Español](README.es.md) · [Français](README.fr.md)
+[English](README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md)
 
 26 秒の GPX ルートを Android で再生し、移動中、停止中、到着時にテスト対象のアプリが受け取る位置情報を確認します。
 

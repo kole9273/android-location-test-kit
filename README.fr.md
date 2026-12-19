@@ -1,6 +1,6 @@
 # Kit de test de localisation Android
 
-[English](README.md) · [Español](README.es.md) · [日本語](README.ja.md)
+[English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md)
 
 Rejouez le même parcours GPX de 26 secondes pour vérifier comment une application Android réagit à un déplacement, à un arrêt et à la dernière position du parcours.
 
