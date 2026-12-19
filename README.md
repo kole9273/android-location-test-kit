@@ -62,6 +62,8 @@ Download the [antimeridian GPX](https://raw.githubusercontent.com/kole9273/andro
 
 [Expected positions at one-second intervals (CSV)](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/antimeridian-expected.csv)
 
+On a phone, open the [antimeridian exercise](https://kapapps.com/gps-emulator/#gps-test-kit) for one-tap GPX and CSV downloads and the Google Play Install link.
+
 Treat +180° and -180° as the same meridian. Compare elapsed time from the start of playback. Your app may receive fixes at different intervals.
 
 | Elapsed seconds | Expected behavior |
