@@ -50,6 +50,8 @@ Use the same **105 m** fence centered at latitude **0.0000**, longitude **0.3400
 
 The first whole-second sample inside is **21 s**. The first sample back outside is **220 s**. If you're testing a dwell notification, set a 60-second dwell delay in your app under test and record any callback separately from the location trace. Repeat with the app in the foreground and background and record the device, Android version, and timestamps. The CSV describes the simulated positions. Callback timing varies by device, configuration, and Android background limits. [Android geofencing guidance](https://developer.android.com/develop/sensors-and-location/location/geofencing)
 
+![Expected geofence distance falls below 105 m at 21 seconds, remains at the center from 30 to 210 seconds, and rises above 105 m at 220 seconds.](geofence-dwell-chart.png)
+
 ## Check a map crossing at 180° longitude
 
 Download the [antimeridian GPX](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/antimeridian.gpx) and replay it **As recorded** in GPS Emulator. This fictional track crosses the 180° meridian twice. Zoom in on the first point and watch your app's map, distance counter and heading.
