@@ -14,6 +14,8 @@ Scan with your Android test phone to open Google Play.
 
 ## Run the practice route
 
+On a phone, use the [one-tap GPX download](https://kapapps.com/gps-emulator/#timed-gpx-quick-start) in the GPS Emulator guide. For a test run from a computer, use the files below.
+
 1. Download the [GPX practice route](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/gps-practice-route.gpx) and the [expected fixes CSV](https://raw.githubusercontent.com/kole9273/android-location-test-kit/main/fixtures/expected-fixes.csv). Save both files to Downloads if the browser opens their text. The route uses fictional coordinates.
 2. On your test phone, enable **Developer options** and choose **GPS Emulator** under **Select mock location app**. Open your app under test and get its location log ready. [Android developer options](https://developer.android.com/studio/debug/dev-options)
 3. Open GPS Emulator, choose **Play GPX route** from the map menu, and select the downloaded file. The preview shows four points and **Use the times in the file (26 s)**. Choose **As recorded**, then **Start route**.
@@ -72,7 +74,7 @@ Open the emulator's **Extended controls**, choose **Location**, and use **Load G
 
 This 22 m practice route checks the location stream. To test geofence transitions, choose a radius suitable for your device and use the [geofence route worksheet](https://kapapps-gps-emulator.web.app/bookmarks/#android-studio-route) to generate a crossing and matching checkpoints. Record boundary events and their timestamps separately from the location stream. [Android geofencing guidance](https://developer.android.com/develop/sensors-and-location/location/geofencing)
 
-The [GPS Emulator guide](https://kapapps-gps-emulator.web.app/) covers first-time setup, the practice download, and the location controls.
+The [GPS Emulator guide](https://kapapps.com/gps-emulator/) covers first-time setup, the practice download, and the location controls.
 
 ## Check recorded fixes offline
 
