@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="KAP Apps">
+  <trk><name>One visit with a three-minute stop</name><trkseg>
+    <trkpt lat="0.0000" lon="0.3420"><time>2024-01-01T00:00:00Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3420"><time>2024-01-01T00:00:10Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3400"><time>2024-01-01T00:00:30Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3400"><time>2024-01-01T00:03:30Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3420"><time>2024-01-01T00:03:50Z</time></trkpt>
+    <trkpt lat="0.0000" lon="0.3420"><time>2024-01-01T00:04:10Z</time></trkpt>
+  </trkseg></trk>
+</gpx>
