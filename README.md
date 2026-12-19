@@ -1,6 +1,6 @@
 # Android location test kit
 
-[Guía en español](README.es.md) · [日本語](README.ja.md)
+[Guía en español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md)
 
 Run the same 26-second GPX route whenever you need to check how an Android app handles movement, a stationary pause, and the last fix of a route.
 
