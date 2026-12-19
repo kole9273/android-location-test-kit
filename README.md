@@ -10,6 +10,8 @@ Run the same 26-second GPX route whenever you need to check how an Android app h
 
 Choose a route: [26-second practice run](#run-the-practice-route) · [Three geofence crossings](#test-three-geofence-entries-and-exits) · [Three-minute geofence stop](#test-a-geofence-visit-with-a-three-minute-stop) · [Crossing 180° longitude](#check-a-map-crossing-at-180-longitude)
 
+For screenshots, artwork and listing details, see the [GPS Emulator press kit](https://kapapps.com/gps-emulator/press/).
+
 Scan with your Android test phone to open Google Play.
 
 <img src="install.png" width="230" height="230" alt="Install GPS Emulator on Google Play">
